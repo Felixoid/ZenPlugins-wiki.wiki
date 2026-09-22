@@ -19,13 +19,13 @@ Try: “Show my current Zenmoney account balances.”
 
 ## Example requests
 
-— “Where did my money go last month?”
-— “Find my subscriptions and flag any price increases.”
-— “Compare my spending by category over the last six months.”
-— “Find possible duplicate transactions.”
-— “What payments do I have planned for the next two weeks?”
-— “Estimate how much I’ll have left at the end of the month.”
-— “Where could I realistically save more?”
+- “Where did my money go last month?”
+- “Find my subscriptions and flag any price increases.”
+- “Compare my spending by category over the last six months.”
+- “Find possible duplicate transactions.”
+- “What payments do I have planned for the next two weeks?”
+- “Estimate how much I’ll have left at the end of the month.”
+- “Where could I realistically save more?”
 
 ## Data and access
 
