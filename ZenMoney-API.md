@@ -127,22 +127,25 @@ Company - это банк либо другая платежная органи�
     id:         String // UUID
     changed:    Int    // Unix timestamp 
     user:       Int  -> User.id
-    role:       Int? -> User.id?
+    role:       Int? -> User.id?  // ключ обязателен в запросе; null - общий счёт семьи,
+                                  // иначе счёт принадлежит этому участнику семьи;
+                                  // сервер принимает только id текущего пользователя
     instrument: Int? -> Instrument.id
     company:    Int? -> Company.id
     type: ('cash' | 'ccard' | 'checking' | 'loan' | 'deposit' | 'emoney' | 'debt')
     title:   String
     syncID: [String]?
 	
-    balance:      Double?
-    startBalance: Double?
-    creditLimit:  Double? >= 0
+    balance:      Double?  // ключ обязателен в запросе
+    startBalance: Double?  // ключ обязателен в запросе
+    creditLimit:  Double? >= 0  // ключ обязателен в запросе
 	
     inBalance:        Bool
     savings:          Bool?
     enableCorrection: Bool
     enableSMS:        Bool
     archive:          Bool
+    private:          Bool  // ключ обязателен в запросе; сохраняется только при непустом role
 	
     //Для счетов с типом отличных от 'loan' и 'deposit' в  этих полях можно ставить null
     capitalization: Bool
@@ -155,6 +158,10 @@ Company - это банк либо другая платежная органи�
 }
 ```
 Account - счёт пользователя.
+
+В семейном учёте все данные хранятся под id родительского пользователя: сервер приводит `user` к этому id, какое бы значение ни передал клиент. Участника семьи, которому принадлежит счёт, задаёт `role`. Запись и удаление счетов с чужим `role` сервер игнорирует молча, без ошибки.
+
+`diff` возвращает все счета семьи каждому участнику, независимо от `role` и `private`. Фильтрация по участнику остаётся на стороне клиента: приложения показывают счета с `role == null` и `role == id текущего участника`, а счета других участников скрывают.
 
 `balance` - текущий баланс счета.  
 `startBalance` - баланс счета в момент открытия. Если тип счета - кредит, то указывается тело кредита.  
@@ -185,7 +192,7 @@ Account - счёт пользователя.
     user:    Int  -> User.id
 	
     title:   String
-    parent:  String? -> Tag.id
+    parent:  String? -> Tag.id  // ключ обязателен в запросе
     icon:    String?
     picture: String?
     color:   Int?
